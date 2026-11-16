@@ -13,10 +13,10 @@ let links:string[] = [
     "mailto:ygngzln@gmail.com"
 ];
 
-const basictext:string = "My name is Yigeng Lin and I'm a CS student. I make projects and sometimes post them. Music taste is mostly rnb and game soundtracks. Avid Minecraft and Tetris player. Definitely more on the outdoors side of things, I enjoy camping and hikes. I don't really like Javascript that much but I end up using it anyways.";
-const basictext2:string = "I'm a cat person. Dogs are okay too tho. I read manga over anime because of the pacing but I'm always willing to give stuff a try. Am from Washington but I live in California. I definitely prefer the sunnier weather here. Bye =w=";
-const goalstext:string = "I have aspirations to help make a larger-scale game one day. I also want to try making some projects that can find a use in helping others. Other than programming stuff, I always want to be a better Tetris player. Have a bunch of other personal goals too.";
-const progtext:string = "I'm actively looking for project opportunities and I'm down to learn new things. I know how to use Godot, JS/TS, C++, Svelte, React, APIs, and databases. I often use AI to help me debug and polish. Lmk if you have any opportunities for me.";
+const basictext:string = "My name is Yigeng Lin and I'm an undergrad Computer Science student. I've made a variety of projects mostly in Javascript and Godot. Avid Minecraft and Tetris player. I enjoy outdoorsy stuff camping/biking/hiking/jogging/etc. Currently looking for any opportunities: projects, internships, research, or the sort.";
+const basictext2:string = "Based in Bay Area, California but currently studying in Santa Barbara @ UC Santa Barbara. Organizations I'm affiliated with: SSBU weeklies, TASA. I used to be a youth leader at White Stag Leadership Development Monterey for four years and gained massive leadership and management abilities, especially serving as the assistant senior patrol counselor in 2025-26.";
+const goalstext:string = "I have aspirations to help make a larger-scale project one day and I'd like to make a project that has a tangible impact on others. Other than programming stuff, I always want to be better skilled at all my hobbies.";
+const progtext:string = "I have considerable experience in Godot, JS/TS, C++, Svelte, React, APIs, and databases. Using AI to help me code, debug, and polish has made coding much easier and I believe it's a very convenient modern development. Visit my projects tab for a collection of some work I've done over the years. For general software development, I'm most proud of this website!";
 </script>
 
 <div id="background">
@@ -60,18 +60,19 @@ const progtext:string = "I'm actively looking for project opportunities and I'm 
     #gridwrapper {
         width: 100%;
         display: grid;
-        grid-template-columns: repeat(4, 2fr);
-        grid-template-rows: repeat(2, 2fr);
+        grid-template-columns: 3fr 3fr 3fr 3.5fr;
+        grid-template-rows: 2fr 1.2fr 1fr 1.75fr;
         grid-template-areas:
         "t t t t"
-        "p p pi pii"
+        "p p pi pi"
+        "p p pii pii"
         "g gi h ht";
         justify-items: center;
-        gap: 0.75rem;
+        gap: 0.4rem;
     }
 
     #title {
-        font-size: 9vw;
+        font-size: 8.2vw;
         letter-spacing: 0.6rem;
         grid-area: t;
         color: black;
