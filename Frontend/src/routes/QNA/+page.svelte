@@ -24,7 +24,7 @@ function buttonLocal() {
     }
 
     let now = Date.now();
-    if(now - parseInt(before) > 90000) {
+    if(Math.abs(now - parseInt(before)) > 75000) {
         localStorage.setItem("time", `${now}`);
         return 1;
     } else {
@@ -53,7 +53,7 @@ function checkIssue(str:String):number {
 
 const errorMsgs = ['Empty message!', 'Message too short!', 'Too many repeated letters!', 'You just sent a message recently!']
 
-function send(){
+async function send(){
     let num:number = checkIssue(msg.value)
     if(num) {
         err.innerHTML = "Failure to send: " + errorMsgs[num-1];
@@ -65,9 +65,12 @@ function send(){
     }
 
     msg.value = sanitize(msg.value);
+    await new Promise<void>((resolve) => {
+        grecaptcha.ready(() => resolve());
+    });
 
     let curDate:Date = new Date();
-    const token = grecaptcha.execute(rekey, {action: 'submit'});
+    const token = await grecaptcha.execute(rekey, {action: 'submit'});
 
     let dateString:String = (curDate.getMonth()+1).toString() + "/" + (curDate.getDate()).toString();
     
