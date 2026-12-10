@@ -3,11 +3,23 @@
     import mont from '../../assets/pictures/woah.png'
     import piney from '../../assets/pictures/woah2.png'
     import pineydawn from '../../assets/pictures/pc.png'
+    import cows from '../../assets/pictures/cows.png'
+    import sands from '../../assets/pictures/sands.png'
+    import tokyo from '../../assets/pictures/tokyo.png'
+    import xihu from '../../assets/pictures/xihu.png'
+    import campus from '../../assets/pictures/campuspoint.png'
+    import penghu from '../../assets/pictures/penghu.png'
 
     const imgList = [
-        [mont, "Monterey"],
-        [piney, "Piney Creek"],
-        [pineydawn, "Piney Creek Dawn"]
+        [mont, "Monterey - 2023"],
+        [piney, "Piney Creek - 2023"],
+        [pineydawn, "Piney Creek #2 - 2023"],
+        [penghu, "Penghu, Taiwan - 2024"],
+        [cows, "Cows Peak (in Piney Creek) - 2025"],
+        [tokyo, "Tokyo, Japan - 2025"],
+        [xihu, "Hangzhou, China - 2026"],
+        [sands, "Sands Beach, Santa Barbara - 2026"],
+        [campus, "Campus Point Beach, Santa Barbara - 2026"],
     ]
 
     let carousel:Carousel;
@@ -18,9 +30,12 @@
 <div id="background">
     <div id="title"> Pictures </div>
     <div id="disc">Some places I've been to. Not a great photographer tho lol</div>
-    <Carousel bind:this={carousel} autoplay=true on:click={click}>
+    <Carousel bind:this={carousel} autoplay=true autoplayDuration={9000} pauseOnFocus={true} duration={600} on:click={click}>
         {#each imgList as imgData}
-            <img src={imgData[0]} class="slideImage" alt={imgData[1]} />
+            <div class="cover">
+                <div class="imgText">{imgData[1]}</div>
+                <img src={imgData[0]} class="slideImage" alt={imgData[1]} />
+            </div>
         {/each}
     </Carousel>
 </div>
@@ -34,6 +49,7 @@
         display: flex;
         align-items: center;
         flex-direction: column;
+        padding-bottom: 0.4rem;
     }
 
     #title {
@@ -43,23 +59,38 @@
         justify-content: center;
         letter-spacing: 0.075em;
         font-family: 'Nostalgia';
-        font-size: 7vw;
+        font-size: 8vw;
         margin-top: 1.35rem;
         font-weight: bold;
-        color: rgb(225, 225, 225);
+        color: rgb(205, 205, 205);
         text-shadow: 0.1rem 0.1rem 8px rgba(83, 83, 83, 0.7), -0.1rem -0.1rem 5px rgba(83, 83, 83, 0.7);
     }
 
     #disc {
-        color: rgb(222, 224, 227);
+        color: rgb(215, 215, 215);
         text-shadow: 0.1rem 0.1rem 8px rgba(83, 83, 83, 0.7), -0.1rem -0.1rem 5px rgba(83, 83, 83, 0.7);
-        font-size: 2.4vw;
-        padding: 1rem;
+        font-size: 2vw;
+        padding-top: 0.2rem;
+        padding-bottom: 2rem;
         font-family: 'Nostalgia'
     }
 
     .slideImage {
-        height: 32rem;
+        height: 30rem;
+        width: 100%;
+    }
+
+    .cover {
+        width: 100%;
+    }
+
+    .imgText {
+        font-size: 1.75vw;
+        padding: 0.25rem;
+        text-align: center;
+        width: 100%;
+        color: black;
+        font-family: 'Nostalgia'
     }
 
     #background > :global(div:last-child)  {
