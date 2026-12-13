@@ -8,13 +8,13 @@
     import tokyo from '../../assets/pictures/tokyo.png'
     import xihu from '../../assets/pictures/xihu.png'
     import campus from '../../assets/pictures/campuspoint.png'
-    import penghu from '../../assets/pictures/penghu.png'
+    // import penghu from '../../assets/pictures/penghu.png'
 
     const imgList = [
         [mont, "Monterey - 2023"],
         [piney, "Piney Creek - 2023"],
         [pineydawn, "Piney Creek #2 - 2023"],
-        [penghu, "Penghu, Taiwan - 2024"],
+        // [penghu, "Penghu, Taiwan - 2024"],
         [cows, "Cows Peak (in Piney Creek) - 2025"],
         [tokyo, "Tokyo, Japan - 2025"],
         [xihu, "Hangzhou, China - 2026"],
