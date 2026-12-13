@@ -108,9 +108,9 @@
 
     #dsc {
         font-size: 1.3rem;
-        background-color: rgb(132, 171, 194);
+        background-color: rgb(153, 205, 236);
         padding: 0.2rem 0.5rem 0.15rem 0.5rem;
-        height: 5.5rem;
+        height: 6rem;
         overflow-y: auto;
         font-family: 'Alice';
         box-sizing: border-box;

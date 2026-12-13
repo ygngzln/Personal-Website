@@ -22,6 +22,8 @@
         window.scrollTo(0,0);
         list = await axios.get(uri).then((res) => res.data);
         srclist = Array.from(list, (x:any) => import.meta.env.VITE_BACKEND + "api/v1/imgs/"+ x.img);
+        list.reverse();
+        srclist.reverse();
         await preload();
         loaded = true;
     })
@@ -40,11 +42,12 @@
 <div class="bg-wrapper">
     <img src={moonclouds} alt='not load' class="bg-img" loading='lazy'/>
     <div id="projTitle">PROJECTS</div>
-    <div id="curFrame">
+    <!-- Create sorting feature here? -->
+    <!-- <div id="curFrame">
         <span id="curTitle">Ongoing work:</span>
         <span id="curName">• Small orienteering sim (with map generation)
             <br>• Info-displaying projects</span>
-    </div>
+    </div> -->
     {#if loaded}
     <div id="caseFrame">
         {#each list as x, i}
