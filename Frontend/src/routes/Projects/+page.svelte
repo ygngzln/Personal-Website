@@ -15,7 +15,7 @@
 
     axios.get(uri)
 
-    let list:any;
+    let list:any[];
     let srclist:string[]
     let loaded:boolean = false;
     onMount(async () => {
