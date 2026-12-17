@@ -10,7 +10,7 @@ let stringstart:string;
 if(import.meta.env.VITE_NODE_ENV === "development") {
     stringstart = "http://localhost:4000/"
 } else {
-    stringstart = import.meta.env.VITE_BACKEND
+    stringstart = import.meta.env.VITE_BACKEND;
 }
 const rekey = import.meta.env.VITE_RECAPTCHA;
 let uri2:string = stringstart + 'api/v1/qna/'

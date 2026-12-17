@@ -5,10 +5,9 @@
   import axios from 'axios'
 
   import Preload from '../lib/Preload.svelte'
-  import Sbtn from '../lib/Sbtn.svelte'
-
-  import G from '../assets/github.png'
+  
   import H from '../assets/he2.png'
+  import HoverH from '../assets/he.png'
 
   let loaded:boolean = false;
 
@@ -31,28 +30,34 @@
 {:else}
     {#if loaded}
     <div id="head">
-      <div class="link" transition:fly="{{ y: -100, easing: elasticOut, duration:1250 }}">
-        <a href="/About">About Me</a>
-      </div>
-      <div class="link" transition:fly="{{ y: -200, easing: circInOut, duration:600 }}">
-        <a href="/Projects">Projects</a>
-      </div>
-      <div id="title">
-        <a href="/"><img src={H} alt="Logo didn't load."/>Home</a>
-      </div>
-      <div class="link" transition:fly="{{ y: -100, easing: circInOut, duration:200 }}">
-        <a href="/Updates">Updates</a>
-      </div>
-      <div class="link" transition:fly="{{ y: -250, easing: elasticOut, duration:1250 }}">
-        <a href="/QNA">QNA</a>
+      <div id="bar">
+        <div class="link" transition:fly="{{ y: -100, easing: elasticOut, duration:1250 }}">
+          <a href="/About">About Me</a>
+        </div>
+        <div class="link" transition:fly="{{ y: -200, easing: circInOut, duration:600 }}">
+          <a href="/Projects">Projects</a>
+        </div>
+        <div id="title">
+          <a href="/"><img src={H} style:--hover-img={`url("${HoverH}")`} alt="Logo didn't load."/></a>
+        </div>
+        <div class="link" transition:fly="{{ y: -100, easing: circInOut, duration:200 }}">
+          <a href="/Updates">Updates</a>
+        </div>
+        <div class="link" transition:fly="{{ y: -250, easing: elasticOut, duration:1250 }}">
+          <a href="/QNA">QNA</a>
+        </div>
       </div>
     </div>
     <slot id="pageContent"/>
     <footer>
       <div id="footerContent">
         <span id="footerText">
-          © 2026 Developed by Yigeng Lin 
+        © 2026 Yigeng Lin 
+        <span class="vdiv">|</span>
+        <span class="footerSub">CS Undergrad & Game Dev</span>
+        <span class="vdiv">|</span>
         <span class="normalLinks">
+          Explore:
           <a href="/">Home</a>
           <a href="/About">About Me</a>
           <a href="/Projects">Projects</a>
@@ -60,10 +65,9 @@
           <a href="/QNA">QNA</a>
           <a href="/Pictures">Pictures</a>
         </span>
+        
       </span>
-        <span id="others">
-          <Sbtn stuff={{link: "https://github.com/ygngzln", title:"Github", img: G}} />
-        </span>
+        
       </div>
     </footer>
     {/if}
@@ -139,20 +143,27 @@
   }
 
   #head {
-    background: linear-gradient(rgb(187, 196, 204),rgb(151, 161, 169));
+    background-color: #becdd6;
     width: 100%;
     height: 3em;
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    border-bottom: 0.1em solid rgb(130, 133, 139);
     padding: 0.4em 0;
+  }
+
+  #bar {
+    display: flex;
+    margin-right: 1.6rem;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
   }
 
   #title {
     position: relative;
-    margin: 0 1.25rem 0 0.8rem;
+    padding: 0 0.8rem 0 0.8rem;
   }
 
   #title > :global(a) {
@@ -160,11 +171,11 @@
     align-items: center;
     color: rgb(149, 176, 187);
     text-shadow: 0.02em 0.02em 0 black, 0.02em -0.02em 0 black, -0.02em 0.02em 0 black, -0.02em -0.02em black;
-    font-size: 2.1em;
-    font-family: 'Macondo', cursive;
-    font-weight: bold;
-    height: 90%;
-    column-gap: 0.4rem;
+    font-size: 1.85em;
+    /* font-family: 'Macondo', cursive;
+    font-weight: bold; */
+    height: 100%;
+    /* column-gap: 0.4rem; */
   }
 
   #title img {
@@ -178,17 +189,18 @@
   }
 
   #title:hover img {
-    content: url("../assets/he.png")
+    content: var(--hover-img);
   }
 
   .link {
     font-size: 1.2em;
-    font-weight: bolder;
+    font-weight: light;
     border-radius: 3px;
     border: 0.06em solid #083344;
     background-color: rgb(219, 225, 232);
-    font-family: 'Rajdhani', sans-serif;
-    margin: 0.1em 0.2em;
+    /* font-family: 'Rajdhani', sans-serif; */
+    font-family: 'Alice';
+    margin: 0.1em 0.25em;
     box-sizing: border-box;
     white-space: nowrap;
     display: inline-block;
@@ -208,9 +220,9 @@
   }
 
   .link > :global(a):hover {
-    font-size: 1.1em;
+    font-size: 1.07em;
     cursor: pointer;
-    transition: all 0.4s;
+    transition: all 0.35s;
   }
 
   .link > :global(a):focus {
@@ -224,6 +236,7 @@
   }
   
   #footerContent {
+    padding: 1em 0.1em 0.75em 0.1em;
     width: 100%;
     position: relative;
     display: flex;
@@ -232,32 +245,37 @@
   }
 
   #footerText {
-    width: 70%;
+    width: 90%;
     position: relative;
     padding-left: 0.75em;
-    font-family: monospace;
-    font-size: 0.75em;
+    font-family: 'Alice';
+    font-size: 1em;
+  }
+
+  .footerSub {
+    color: #dde4e7;
+  }
+
+  .vdiv {
+    margin: 0 1rem;
   }
 
   .normalLinks > :global(a) {
-    margin: 0 0.6em;
-    color: black;
-    font-family: 'Rajdhani', sans-serif;
-    font-weight: bold;
+    margin: 0 0.5em;
+    color: #dde4e7;
+    font-weight: light;
+    font-size: 0.85em;
   }
 
-  #others {
-    width: 29%;
-    position: relative;
-    padding: 0.5em 0;
-    display: flex;
-    align-items: center;
-    justify-content: right;
+  .normalLinks {
+    /* font-weight: bold; */
+    font-size: 1.15em;
   }
 
   footer {
-    background-color: white;
+    background-color: #243C50;
     height: 13%;
+    color: white;
     display: flex;
     align-items: center;
     justify-content: left;
@@ -287,10 +305,7 @@
       margin: 0 0;
       color: black;
       font-family: 'Rajdhani', sans-serif;
-      font-weight: bold;
-    }
-    #others {
-      width: 28%;
+      /* font-weight: bold; */
     }
   }
 </style>

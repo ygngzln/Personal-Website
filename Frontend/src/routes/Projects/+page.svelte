@@ -13,29 +13,31 @@
     }
     let uri:string = stringstart + "api/v1/projects"
 
-    axios.get(uri)
-
     let list:any[];
-    let srclist:string[]
+    let srclist:string[];
     let loaded:boolean = false;
     onMount(async () => {
         window.scrollTo(0,0);
-        list = await axios.get(uri).then((res) => res.data);
+        list = await axios.get<any[]>(uri).then((res) => res.data);
         srclist = Array.from(list, (x:any) => import.meta.env.VITE_BACKEND + "api/v1/imgs/"+ x.img);
         list.reverse();
         srclist.reverse();
-        await preload();
+        await preload(srclist.slice(0, 2));
         loaded = true;
+        preload(srclist.slice(2));
     })
 
-    async function preload() {
-        return new Promise(function(resolve) {
-            for(let x = 0; x < list.length; x++){
-                let img = new Image();
-                img.onload = resolve;
-                img.src = srclist[x];
-            }
-        })
+    async function preload(arr: string[]) {
+        await Promise.all(
+            arr.map(src => new Promise<void>((resolve) => {
+                const img = new Image();
+
+                img.onload = () => resolve();
+                img.onerror = () => resolve();
+
+                img.src = src;
+            }))
+        );
     }
 </script>
 
@@ -105,7 +107,7 @@
         padding: 1em 0;
     }
 
-    #curFrame {
+    /* #curFrame {
         position: relative;
         margin-top: 1rem;
         width: 80%;
@@ -137,7 +139,7 @@
         letter-spacing: 0.15rem;
         font-family: 'Nostalgia';
         text-align: left;
-    }
+    } */
 
     @media screen and (max-width: 414px) {
         #projTitle {
@@ -150,7 +152,7 @@
             margin-bottom: 0.35rem;
         }
 
-        #curTitle {
+        /* #curTitle {
             font-size: 2rem;
         }
 
@@ -164,6 +166,6 @@
             grid-template-columns: 1fr 1fr;
             gap: 0.8rem;
             margin-top: 2rem;
-        }
+        } */
     }
 </style>

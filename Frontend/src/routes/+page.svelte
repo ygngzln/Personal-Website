@@ -1,5 +1,8 @@
 <script lang="ts">
     import {fly} from 'svelte/transition'
+    import Sbtn from '../lib/Sbtn.svelte'
+    import G from '../assets/github.png'
+    import L from '../assets/in.png'
 </script>
 
 <div id="image" in:fly={{x:-500, duration: 350}}>
@@ -7,12 +10,19 @@
         Yigeng Lin
     </span>
     <span id="sub">
-        Undergrad CS Major @UCSB
+        Computer Science @ UC Santa Barbara
+    </span>
+    <span id="subsub">
+        First year currently looking for early internships, hackathons, or research.
+    </span>
+    <span id="others">
+        <Sbtn link="https://github.com/ygngzln" text="GitHub" img={G} />
+        <Sbtn link="https://www.linkedin.com/in/yigeng-lin-b12268295/" text="LinkedIn" img={L} />
     </span>
     <hr>
     <div id="frame">
         <div id="projects" class="hometitle">
-            <a href="/Projects">My Projects</a>
+            <a href="/Projects">View All Projects</a>
         </div>
         <div id="abouttext" class="hometitle">
             <a href="/About">More About Me!</a>
@@ -28,50 +38,52 @@
         position: relative;
         max-width: 100%;
         text-align: center;
-        background: url("../assets/ar.jpeg");
-        background-size: cover;
-        background-position-y: 100%;
-        image-rendering: crisp-edges;
-        color: white;
+        background-color: #dce7ec;
+        color: black;
         display: flex;
         align-items: center;
         flex-direction: column;
         justify-content: center;
-        padding: 1em 2em 3em 2em;
+        padding: 0.5em 2em 3em 2em;
     }
 
     #image > hr {
-        width: 75%;
-        margin-bottom: 2%;
-        height: 0.075em;
-        background: black;
+        width: 90%;
+        margin: 0.9rem 0 0.5rem 0;
+        background: rgb(22, 22, 22);
     }
 
     #title {
-        font-size: 6.5rem;
-        font-family: 'Quat';
-        letter-spacing: 0.09em;
-        text-shadow: 0px 0px 1px salmon, 0px 0px 4px black, 0px 0px 4px black, 0px 0px 8px black;
+        font-size: 4rem;
+        font-family: 'Playfair';
+        letter-spacing: 0.05em;
+        margin-bottom: 0.3rem;
     }
 
     #sub {
-        margin: 0.75rem 0;
-        font-size: 2.8rem;
-        text-shadow: 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, -1px -1px 0 #000;
-        letter-spacing: 0.14rem;
-        color: rgb(200, 116, 140);
-        font-family: 'Fanwood';
+        margin: 0.2rem 0;
+        font-size: 1.4rem;
+        color: rgb(58, 58, 58);
+        font-family: 'Alice';
+    }
+
+    #subsub {
+        margin: 0.2rem 0 0.7rem 0;
+        font-size: 1.1rem;
+        font-weight: bold;
+        color: rgb(37, 37, 37);
+        font-family: 'Alice';
     }
 
     #frame {
-        width: 92%;
+        width: 89%;
         display: grid;
-        grid-template-columns: 5fr 2fr 3fr;
-        grid-template-rows: 3fr 3fr 4fr;
+        grid-template-columns: 5fr 5fr;
+        grid-template-rows: 3fr 3fr 5fr;
         grid-template-areas:
-        "t p p"
-        "i p p"
-        "e m m";
+        "t i"
+        "t i"
+        "p p";
         height: 38rem;
         gap: 2%;
         margin-top: 1rem;
@@ -98,15 +110,15 @@
         grid-area: p;
         background: url('../assets/projects.png');
         background-size: cover;
-        font-size: 3.5rem;
-        padding-top: 12rem;
+        font-size: 3.2rem;
+        padding-top: 1rem;
         transition: all 0.3s linear;
     }
 
     #projects:hover {
         cursor: pointer;
         border-radius: 1.2rem;
-        font-size: 3.55em;
+        font-size: 3.25em;
         transition: all 0.3s linear;
     }
 
@@ -146,6 +158,15 @@
     #image2:hover {
         font-size: 3.1rem;
         border-radius: 1.2rem;
+    }
+    
+    #others {
+        position: relative;
+        gap: 1em;
+        margin-bottom: 0.4em;
+        display: flex;
+        align-items: center;
+        justify-content: right;
     }
 
     @media screen and (max-width: 414px) {
