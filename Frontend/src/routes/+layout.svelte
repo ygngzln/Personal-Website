@@ -193,13 +193,13 @@
   }
 
   .link {
-    font-size: 1.2em;
+    font-size: 1.25em;
     font-weight: light;
     border-radius: 3px;
     border: 0.06em solid #083344;
     background-color: rgb(219, 225, 232);
     /* font-family: 'Rajdhani', sans-serif; */
-    font-family: 'Alice';
+    font-family: 'Fanwood';
     margin: 0.1em 0.25em;
     box-sizing: border-box;
     white-space: nowrap;
@@ -211,7 +211,7 @@
   }
 
   .link > :global(a) {
-    padding: 0.25rem 0.26rem;
+    padding: 0.1rem 0.26rem;
     color: black;
     height: 100%;
     text-decoration: none;
@@ -220,7 +220,7 @@
   }
 
   .link > :global(a):hover {
-    font-size: 1.07em;
+    font-size: 1.08em;
     cursor: pointer;
     transition: all 0.35s;
   }

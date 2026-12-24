@@ -70,8 +70,15 @@ async function send(){
     });
 
     let curDate:Date = new Date();
-    const token = await grecaptcha.execute(rekey, {action: 'submit'});
-
+    let token;
+    try{
+        await new Promise<void>((resolve) => {
+            grecaptcha.ready(resolve);
+        });
+        token = await grecaptcha.execute(rekey, {action: 'submit'});
+    }catch(err){
+        console.log(err);
+    }
     let dateString:String = (curDate.getMonth()+1).toString() + "/" + (curDate.getDate()).toString();
     
     axios.post(uri, {
@@ -107,6 +114,10 @@ onMount(async() => {
 })
 </script>
 
+<svlte:head>
+    <script src={"https://www.google.com/recaptcha/api.js?render=" + rekey}></script>
+</svlte:head>
+
 <div id="background">
     <div id="title">QNA</div>
     {#if loaded}
@@ -115,6 +126,7 @@ onMount(async() => {
             <div id="text">
                 <div id="subtitle">Suggestions are welcome here too!</div>
                 <!-- svelte-ignore a11y-click-events-have-key-events -->
+                <!-- svelte-ignore a11y-no-static-element-interactions -->
                 <div id="subsubtitle">Please email me at <span title="Copy Email" on:click={copyEmail}>ygngzln@gmail.com</span> for direct questions! <br />I don't check my Discord bot for QNA updates that often.</div>
             </div>
         </div>

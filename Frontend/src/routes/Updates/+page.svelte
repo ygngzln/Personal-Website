@@ -21,14 +21,14 @@
     get()
 </script>
 <div id="background">
-    <div id="updateTitle"> Updates </div>
+    <span id="updateTitle"> 📌 Detailed patch notes can be found on {' '}<a href="https://github.com/ygngzln/Personal-Website" target="_blank">GitHub&nearr;</a></span>
 
     {#if loaded}
         <div id="entries">
         {#each list.data as entry}
             <div class="blogCase" in:fade="{{easing: quintOut, duration: (Object.keys(list.data).length - entry.entry + 1)*700}}">
                 <div class="date">{entry.date}</div>
-                <div class="message">{entry.message}</div>
+                <div class="message"><span class="arrow">&#9654;</span> {entry.message}</div>
             </div>
         {/each}
         </div>
@@ -44,27 +44,36 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        background: linear-gradient(#9eb1c3, #b5c2d0);
+        background: #dce7ec;
         padding-bottom: 1rem;
     }
 
     #updateTitle {
         position: relative;
-        display: flex;
+        display: inline;
         align-items: center;
         justify-content: center;
-        font-family: 'Quat';
-        margin: 1.8rem;
-        letter-spacing: 0.5rem;
-        color: rgb(26, 44, 50);
-        text-shadow: 0.01em 0.01em 2px #ced7e0, -0.01em -0.01em 2px #ced7e0, 0.01em -0.01em 2px #ced7e0, -0.01em 0.01em 2px #ced7e0;
-        font-size: 10.5vw;
+        font-family: 'Playfair';
+        background: #becdd6;
+        margin: 1.8rem 0 0.5rem 0;
+        padding: 0 0.525rem 0 0.48rem;
+        border-radius: 4px;
+        /* color: rgb(26, 33, 35); */
+        color: black;
+        font-size: 2.2vw;
     }
+
+    #updateTitle > a {
+        font-family: 'Alice';
+        text-decoration: underline;
+        color: black;
+    }
+    
 
     #entries {
         position: relative;
         display: flex;
-        width: 80%;
+        width: 85%;
         text-align: center;
         flex-direction: column;
     }
@@ -72,37 +81,38 @@
     .blogCase {
         width: 100%;
         display: flex;
-        flex-direction: row;
-        margin: 1em 0 1em 0;
+        flex-direction: column;
+        margin: .5em 0 .5em 0;
     }
 
     .date {
-        width: 15%;
-        background-color: #95b0bb;
+        /* width: 15%; */
+        /* background-color: #95b0bb;
         border: 0.2rem solid #53768c;
-        border-right: none;
-        font-size: 1.4rem;
+        border-right: none; */
+        font-size: 2rem;
+        font-weight: bold;
         padding: 0.4rem 0;
         box-sizing: border-box;
         border-radius: 5% 0 0 5%; 
-        font-family: 'Quatsan';
+        font-family: 'Playfair';
         display: flex;
-        justify-content: center;
+        justify-content: left;
         align-items: center;
     }
 
-    .message {
-        width: 80%;
-        background: rgba(0, 0, 0, 0.98);
-        font-size: 1.2rem;
-        padding: 0.75rem;
-        font-family: 'Quatsan';
-        color: white;
-        text-align: left;
+    .arrow {
+        font-size: 1rem;
     }
 
-    .message:hover {
-        background: rgba(0, 0, 0, 0.85)
+    .message {
+        /* width: 80%; */
+        /* background: rgba(0, 0, 0, 0.98); */
+        font-size: 1.2rem;
+        /* padding: 0.75rem; */
+        font-family: 'Quatsan';
+        color: black;
+        text-align: left;
     }
 
     @media screen and (max-width: 414px) {

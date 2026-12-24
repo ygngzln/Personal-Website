@@ -2,7 +2,19 @@
     import {fly} from 'svelte/transition'
     import Sbtn from '../lib/Sbtn.svelte'
     import G from '../assets/github.png'
-    import L from '../assets/in.png'
+    import L from '../assets/in.png';
+    import Case from '../lib/Case.svelte';
+    import { getProjects } from "../lib/projects";
+    import { onMount } from 'svelte';
+    import DataLoading from '$lib/DataLoading.svelte';
+
+    let projects: any[] = [];
+    let loaded = false;
+
+    onMount(async () => {
+        projects = (await getProjects()).slice(0, 2);
+        loaded = true;
+    });
 </script>
 
 <div id="image" in:fly={{x:-500, duration: 350}}>
@@ -22,13 +34,29 @@
     <hr>
     <div id="frame">
         <div id="projects" class="hometitle">
-            <a href="/Projects">View All Projects</a>
+            <div id="ptitle">
+                <span id="ptitletext">Recent projects</span>
+            </div>
+            {#if loaded}
+            <div id="caseFrame">
+                {#each projects as x}
+                    <Case project={x} openModal={() => {
+                        //REDIRECT TO PROJECTS WITH THIS PROJECT OPEN IN MODAL
+                    }}/>
+                {/each}
+                <a href="/Projects">View all projects &rarr; </a>
+            </div>
+            
+            {:else}
+                <div id="protection"><DataLoading /></div>
+            {/if}
         </div>
+        <img src={"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvW2jXorDcuGUNTFpAegqf0X6FfCi7FLF4WpZ4oyrwqA&s=10"} id="faceImage" alt="Face placeholder"/>
         <div id="abouttext" class="hometitle">
-            <a href="/About">More About Me!</a>
+            <a href="/About">More About Me</a>
         </div>
         <div id="image2" class="hometitle">
-            <a href="/Pictures">Places I've Been</a>
+            <a href="/Pictures">Places and Things</a>
         </div>
     </div>
 </div>
@@ -76,15 +104,16 @@
     }
 
     #frame {
-        width: 89%;
+        width: 89.5%;
         display: grid;
-        grid-template-columns: 5fr 5fr;
-        grid-template-rows: 3fr 3fr 5fr;
+        grid-template-columns: 6fr 5fr 5fr;
+        grid-template-rows: 16fr 6fr 6fr 7fr;
         grid-template-areas:
-        "t i"
-        "t i"
-        "p p";
-        height: 38rem;
+        "p p p"
+        "f a a"
+        "f a a"
+        "i i i";
+        height: 55rem;
         gap: 2%;
         margin-top: 1rem;
     }
@@ -106,24 +135,55 @@
         text-decoration: none;
     }
 
-    #projects {
-        grid-area: p;
-        background: url('../assets/projects.png');
-        background-size: cover;
-        font-size: 3.2rem;
-        padding-top: 1rem;
-        transition: all 0.3s linear;
+    #caseFrame {
+        margin-top: 1rem;
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-items: center;
     }
 
-    #projects:hover {
-        cursor: pointer;
-        border-radius: 1.2rem;
-        font-size: 3.25em;
-        transition: all 0.3s linear;
+    #caseFrame > a {
+        text-decoration: none;
+        color: rgb(97, 98, 152);
+        font-weight: lighter;
+        font-size: 1.15rem;
+        transition: all 0.15s linear;
+        flex: 2;
+        /* text-align: left; */
+    }
+
+    #caseFrame > a:hover {
+        transition: all 0.15s linear;
+        color: rgb(80, 80, 109);
+    }
+
+    #projects {
+        grid-area: p;
+        background-size: cover;
+    }
+
+    #ptitle {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: 'Alice';
+        font-size: 1.6rem;
+    }
+
+    #ptitletext {
+        font-weight: bold;
+    }
+
+    #faceImage {
+        grid-area: f;
+        height: 100%;
+        width: 100%;
     }
 
     #abouttext {
-        grid-area: t;
+        grid-area: a;
         display: flex;
         justify-content: center;
         align-items: center;

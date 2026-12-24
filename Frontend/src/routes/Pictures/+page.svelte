@@ -29,7 +29,7 @@
 </script>
 <div id="background">
     <div id="title"> Pictures </div>
-    <div id="disc">Some places I've been to. Not a great photographer tho lol</div>
+    <div id="disc">Places & things... not a great photographer tho lol</div>
     <Carousel bind:this={carousel} autoplay=true autoplayDuration={9000} pauseOnFocus={true} duration={600} on:click={click}>
         {#each imgList as imgData}
             <div class="cover">
