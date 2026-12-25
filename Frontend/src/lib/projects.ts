@@ -23,8 +23,8 @@ export async function getProjects() {
         ...project,
         src: srclist[idx],
     }));
-    // cache.reverse();
     lastFetch = Date.now();
+    console.log(cache)
 
     return cache;
 }

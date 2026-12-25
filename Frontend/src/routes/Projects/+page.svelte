@@ -14,6 +14,16 @@
         await preload(projects.slice(0, 2));
         loaded = true;
         preload(projects.slice(2));
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("project");
+
+        if (id) {
+            const project = projects.find(p => p.name === id);
+
+            if (project) {
+                openModal(project);
+            }
+        }
     })
 
     async function preload(arr: any[]) {

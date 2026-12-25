@@ -268,7 +268,6 @@
   }
 
   .normalLinks {
-    /* font-weight: bold; */
     font-size: 1.15em;
   }
 
@@ -299,13 +298,18 @@
     .normalLinks {
       display: flex;
       flex-direction: row;
-      column-gap: 1rem;
+      column-gap: 0.5rem;
+      margin-top: 0.5rem;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: left;
     }
     .normalLinks > :global(a) {
       margin: 0 0;
-      color: black;
-      font-family: 'Rajdhani', sans-serif;
-      /* font-weight: bold; */
+    }
+    .vdiv {
+      margin: 0 0.5rem;
     }
   }
 </style>

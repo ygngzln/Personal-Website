@@ -116,8 +116,16 @@
     }
 
     @media screen and (max-width: 414px) {
+        #updateTitle {
+            font-size: 3vw;
+        }
+
+        .message {
+            font-size: 1rem;
+        }
+
         .date {
-            width: 45%;
+            font-size: 1.2rem;
         }
 
         #entries {

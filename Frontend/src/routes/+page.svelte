@@ -39,11 +39,13 @@
             </div>
             {#if loaded}
             <div id="caseFrame">
+                <div id="cases">
                 {#each projects as x}
                     <Case project={x} openModal={() => {
-                        //REDIRECT TO PROJECTS WITH THIS PROJECT OPEN IN MODAL
+                        window.open(`/Projects?project=${x.name}`, '_self');
                     }}/>
                 {/each}
+                </div>
                 <a href="/Projects">View all projects &rarr; </a>
             </div>
             
@@ -51,7 +53,7 @@
                 <div id="protection"><DataLoading /></div>
             {/if}
         </div>
-        <img src={"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvW2jXorDcuGUNTFpAegqf0X6FfCi7FLF4WpZ4oyrwqA&s=10"} id="faceImage" alt="Face placeholder"/>
+        <!-- <img src={"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvW2jXorDcuGUNTFpAegqf0X6FfCi7FLF4WpZ4oyrwqA&s=10"} id="faceImage" alt="Face placeholder"/> -->
         <div id="abouttext" class="hometitle">
             <a href="/About">More About Me</a>
         </div>
@@ -106,15 +108,13 @@
     #frame {
         width: 89.5%;
         display: grid;
-        grid-template-columns: 6fr 5fr 5fr;
-        grid-template-rows: 16fr 6fr 6fr 7fr;
+        /* grid-template-columns: 6fr 5fr 5fr; */
+        grid-template-rows: 6fr 6fr;
         grid-template-areas:
-        "p p p"
-        "f a a"
-        "f a a"
-        "i i i";
-        height: 55rem;
-        gap: 2%;
+        "p p"
+        "a i";
+        height: 50rem;
+        gap: 1%;
         margin-top: 1rem;
     }
 
@@ -151,12 +151,17 @@
         font-size: 1.15rem;
         transition: all 0.15s linear;
         flex: 2;
-        /* text-align: left; */
     }
 
     #caseFrame > a:hover {
         transition: all 0.15s linear;
         color: rgb(80, 80, 109);
+    }
+
+    #cases {
+        display: flex;
+        flex-direction: row;
+        width: 82%;
     }
 
     #projects {
@@ -231,39 +236,59 @@
 
     @media screen and (max-width: 414px) {
         #title {
-            font-size: 4rem;
+            font-size: 3.5rem;
         }
 
         #sub {
-            font-size: 2.1rem;
-            text-shadow: 0.2px -0.2px 1px #000, -0.5px 0.5px 1px #000, 0.5px 0.5px 1px #000, -0.5px -0.5px 1px #000;
-            margin: 1rem 0;
-            color: rgb(194, 103, 129);
+            font-size: 1.2rem;
+            /* margin: 1rem 0; */
+        }
+
+        #subsub {
+            margin-top: 0.4rem;
         }
 
         #frame {
+            width: 95%;
+            grid-template-columns: auto;
+            grid-template-rows: 3fr 2fr 2fr;
             grid-template-areas:
             "p"
-            "t"
+            "a"
             "i";
-            grid-template-columns: auto;
-        }
-
-        #projects {
-            font-size: 3rem;
-            padding-top: 0;
+            gap: 0.5%;
         }
 
         #abouttext {
-            font-size: 2.75rem;
+            font-size: 1.4rem;
         }
 
-        #image2 {
-            font-size: 2.75rem;
+        #abouttext:hover {
+            font-size: 1.4rem;
         }
 
-        #image2:hover {
-            font-size: 2.8rem;
+        #ptitle {
+            text-align: center;
+            width: 100%;
+            display: block;
+        }
+
+        #caseFrame {
+            display: grid;
+            grid-template-areas:
+            "c"
+            "a";
+        }
+
+        #cases {
+            grid-area: c;
+            width: 100%;
+            margin-bottom: 0.2rem;
+        }
+
+        #caseFrame > a {
+            grid-area: a;
+            font-size: 1rem;
         }
     }
 </style>

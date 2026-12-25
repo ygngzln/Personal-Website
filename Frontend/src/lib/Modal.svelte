@@ -100,6 +100,7 @@
         flex-direction: column;
         align-items: start;
         justify-content: space-between;
+        gap: 1rem;
     }
 
     .textSection > h3 {
@@ -113,5 +114,19 @@
 
     #textContent > a:hover {
         color: rgb(80, 80, 80);
+    }
+
+    @media screen and (max-width: 414px) {
+        #allContent {
+            display: grid;
+            grid-template-areas:
+            "i"
+            "t";
+            gap: 1rem;
+        }
+        img {
+            width: 100%;
+            height: 100%;
+        }
     }
 </style>
